@@ -100,14 +100,6 @@
         >
           還原試算表預設值
         </button>
-        <button
-          id="btn-download-html"
-          type="button"
-          onclick="downloadStandaloneHTML()"
-          class="px-3.5 py-1.5 rounded-md text-xs font-medium btn-primary shadow-sm hover:opacity-90 transition cursor-pointer"
-        >
-          下載離線分享網頁 (.html)
-        </button>
       </div>
     </header>
 
@@ -132,7 +124,7 @@
         </button>
       </div>
 
-      <div id="params-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div id="params-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         <!-- 1. 假設核定管理費單價 -->
         <div class="rounded-lg border surface-sub p-3 space-y-2">
           <div class="flex items-baseline justify-between gap-1">
@@ -164,7 +156,65 @@
           </div>
         </div>
 
-        <!-- 2. 汽車清潔費單價 -->
+        <!-- 2. 社區經理人數 -->
+        <div class="rounded-lg border surface-sub p-3 space-y-2">
+          <div class="flex items-baseline justify-between gap-1">
+            <label for="input-manager-count" class="text-xs font-medium txt-muted">
+              社區經理人數（方案一）
+            </label>
+            <span class="text-xs txt-muted">名</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="stepParam('managerCount', -1)" class="px-2.5 py-1 rounded border surface-input text-xs font-mono hover:opacity-80 cursor-pointer">-1</button>
+            <input
+              id="input-manager-count"
+              type="number"
+              min="0"
+              max="5"
+              step="1"
+              value="1"
+              oninput="onParamInput('managerCount', this.value)"
+              class="w-full min-w-0 px-2.5 py-1 rounded border surface-input font-mono text-sm font-semibold text-center tabular-nums"
+            />
+            <button type="button" onclick="stepParam('managerCount', 1)" class="px-2.5 py-1 rounded border surface-input text-xs font-mono hover:opacity-80 cursor-pointer">+1</button>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <button type="button" onclick="setParam('managerCount', 0)" class="px-1.5 py-0.5 rounded text-xs border surface-input txt-muted hover:opacity-80 cursor-pointer">0(取消)</button>
+            <button type="button" onclick="setParam('managerCount', 1)" class="px-1.5 py-0.5 rounded text-xs border surface-input txt-muted hover:opacity-80 cursor-pointer">1(預設)</button>
+            <button type="button" onclick="setParam('managerCount', 2)" class="px-1.5 py-0.5 rounded text-xs border surface-input txt-muted hover:opacity-80 cursor-pointer">2</button>
+          </div>
+        </div>
+
+        <!-- 3. 12H 保全人數 -->
+        <div class="rounded-lg border surface-sub p-3 space-y-2">
+          <div class="flex items-baseline justify-between gap-1">
+            <label for="input-guard12h-count" class="text-xs font-medium txt-muted">
+              12H 保全人數（班數）
+            </label>
+            <span class="text-xs txt-muted">人(哨)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="stepParam('guard12hCount', -1)" class="px-2.5 py-1 rounded border surface-input text-xs font-mono hover:opacity-80 cursor-pointer">-1</button>
+            <input
+              id="input-guard12h-count"
+              type="number"
+              min="0"
+              max="6"
+              step="1"
+              value="1"
+              oninput="onParamInput('guard12hCount', this.value)"
+              class="w-full min-w-0 px-2.5 py-1 rounded border surface-input font-mono text-sm font-semibold text-center tabular-nums"
+            />
+            <button type="button" onclick="stepParam('guard12hCount', 1)" class="px-2.5 py-1 rounded border surface-input text-xs font-mono hover:opacity-80 cursor-pointer">+1</button>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <button type="button" onclick="setParam('guard12hCount', 0)" class="px-1.5 py-0.5 rounded text-xs border surface-input txt-muted hover:opacity-80 cursor-pointer">0(取消)</button>
+            <button type="button" onclick="setParam('guard12hCount', 1)" class="px-1.5 py-0.5 rounded text-xs border surface-input txt-muted hover:opacity-80 cursor-pointer">1(預設)</button>
+            <button type="button" onclick="setParam('guard12hCount', 2)" class="px-1.5 py-0.5 rounded text-xs border surface-input txt-muted hover:opacity-80 cursor-pointer">2(=24H)</button>
+          </div>
+        </div>
+
+        <!-- 4. 汽車清潔費單價 -->
         <div class="rounded-lg border surface-sub p-3 space-y-2">
           <div class="flex items-baseline justify-between gap-1">
             <label for="input-car-rate" class="text-xs font-medium txt-muted">
@@ -194,7 +244,7 @@
           </div>
         </div>
 
-        <!-- 3. 機車清潔費單價 -->
+        <!-- 5. 機車清潔費單價 -->
         <div class="rounded-lg border surface-sub p-3 space-y-2">
           <div class="flex items-baseline justify-between gap-1">
             <label for="input-scooter-rate" class="text-xs font-medium txt-muted">
@@ -224,7 +274,7 @@
           </div>
         </div>
 
-        <!-- 4. 腳踏車清潔費單價 -->
+        <!-- 6. 腳踏車清潔費單價 -->
         <div class="rounded-lg border surface-sub p-3 space-y-2">
           <div class="flex items-baseline justify-between gap-1">
             <label for="input-bike-rate" class="text-xs font-medium txt-muted">
@@ -252,35 +302,6 @@
             <button type="button" onclick="setParam('bikeRate', 100)" class="px-1.5 py-0.5 rounded text-xs border surface-input txt-muted hover:opacity-80 cursor-pointer">100</button>
           </div>
         </div>
-
-        <!-- 5. 12H 保全人數 -->
-        <div class="rounded-lg border surface-sub p-3 space-y-2">
-          <div class="flex items-baseline justify-between gap-1">
-            <label for="input-guard12h-count" class="text-xs font-medium txt-muted">
-              12H 保全人數（班數）
-            </label>
-            <span class="text-xs txt-muted">人(哨)</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="stepParam('guard12hCount', -1)" class="px-2.5 py-1 rounded border surface-input text-xs font-mono hover:opacity-80 cursor-pointer">-1</button>
-            <input
-              id="input-guard12h-count"
-              type="number"
-              min="0"
-              max="6"
-              step="1"
-              value="1"
-              oninput="onParamInput('guard12hCount', this.value)"
-              class="w-full min-w-0 px-2.5 py-1 rounded border surface-input font-mono text-sm font-semibold text-center tabular-nums"
-            />
-            <button type="button" onclick="stepParam('guard12hCount', 1)" class="px-2.5 py-1 rounded border surface-input text-xs font-mono hover:opacity-80 cursor-pointer">+1</button>
-          </div>
-          <div class="flex flex-wrap gap-1">
-            <button type="button" onclick="setParam('guard12hCount', 0)" class="px-1.5 py-0.5 rounded text-xs border surface-input txt-muted hover:opacity-80 cursor-pointer">0(取消)</button>
-            <button type="button" onclick="setParam('guard12hCount', 1)" class="px-1.5 py-0.5 rounded text-xs border surface-input txt-muted hover:opacity-80 cursor-pointer">1(預設)</button>
-            <button type="button" onclick="setParam('guard12hCount', 2)" class="px-1.5 py-0.5 rounded text-xs border surface-input txt-muted hover:opacity-80 cursor-pointer">2(=24H)</button>
-          </div>
-        </div>
       </div>
 
       <!-- Live KPI Summary Bar -->
@@ -302,8 +323,8 @@
         </div>
         <div class="px-3 py-2 rounded-lg surface-sub border">
           <div class="text-xs txt-muted">保固後每坪底線區間</div>
-          <div id="kpi-floor-range" class="text-sm sm:text-base font-bold font-mono tabular-nums mt-0.5">59.1 ～ 95.9 元/坪</div>
-          <div id="kpi-guard-note" class="text-xs txt-muted">12H 保全：1 人(哨) 連動方案一與東急警</div>
+          <div id="kpi-floor-range" class="text-sm sm:text-base font-bold font-mono tabular-nums mt-0.5">60.2 ～ 110.7 元/坪</div>
+          <div id="kpi-guard-note" class="text-xs txt-muted">經理：1 名(方案一) · 12H保：1 人(方案一/東急警)</div>
         </div>
       </div>
     </section>
@@ -351,7 +372,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           <div>
             <h2 id="chart-title" class="text-sm sm:text-base font-semibold txt-main">
-              三方案保固後每坪管理費底線比較（扣除車位收入後，元／坪／月）
+              三方案保固後每坪管理費底線比較
             </h2>
             <p class="text-xs txt-muted mt-0.5">
               紅色垂直虛線代表目前設定之「假設核定管理費單價」，彩色橫條短於虛線即有每月結餘
@@ -410,14 +431,14 @@
           <table class="w-full text-xs sm:text-sm border-collapse">
             <thead>
               <tr class="border-b border-std surface-sub text-left">
-                <th class="py-2.5 px-3 font-semibold whitespace-nowrap sticky left-0 surface-sub z-10">比較指標</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案一<br/>皇家國際</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案一<br/>台業物業</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案一<br/>中實物業</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案二<br/>皇家國際</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案二<br/>台業物業</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案二<br/>中實物業</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">東急警<br/>匯升評估</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap sticky left-0 surface-sub z-10 align-top">比較指標</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案一・皇家國際<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案一・台業物業<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案一・中實物業<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案二・皇家國際<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案二・台業物業<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案二・中實物業<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">東急警<br/>匯升評估</th>
               </tr>
             </thead>
             <tbody id="overview-summary-tbody" class="divide-y divide-sub"></tbody>
@@ -607,15 +628,15 @@
           <table class="w-full text-xs sm:text-sm border-collapse">
             <thead>
               <tr class="border-b border-std surface-sub text-left">
-                <th class="py-2.5 px-3 font-semibold whitespace-nowrap sticky left-0 surface-sub z-10">支出／分攤計算項目</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案一<br/>皇家國際</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案一<br/>台業物業</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案一<br/>中實物業</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案二<br/>皇家國際</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案二<br/>台業物業</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">方案二<br/>中實物業</th>
-                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">東急警<br/>匯升評估</th>
-                <th class="py-2.5 px-3 font-semibold min-w-[220px]">單價基準與計算說明</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap sticky left-0 surface-sub z-10 align-top">支出／分攤計算項目</th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案一・皇家國際<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案一・台業物業<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案一・中實物業<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案二・皇家國際<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案二・台業物業<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">方案二・中實物業<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap align-top">東急警<br/>匯升評估</th>
+                <th class="py-2.5 px-3 font-semibold min-w-[220px] align-top">單價基準與計算說明</th>
               </tr>
             </thead>
             <tbody id="expense-breakdown-tbody" class="divide-y divide-sub"></tbody>
@@ -642,13 +663,13 @@
             >
               <option value="target">依假設核定單價月繳（元/月）</option>
               <option value="ping">各戶權狀建坪明細（坪）</option>
-              <option value="p1_royal">方案一：皇家國際（保固後底線月繳）</option>
-              <option value="p1_taiye">方案一：台業物業（保固後底線月繳）</option>
-              <option value="p1_zhongshi">方案一：中實物業（保固後底線月繳）</option>
-              <option value="p2_royal">方案二：皇家國際（保固後底線月繳）</option>
-              <option value="p2_taiye">方案二：台業物業（保固後底線月繳）</option>
-              <option value="p2_zhongshi">方案二：中實物業（保固後底線月繳）</option>
-              <option value="tokyu">東急警：匯升評估（保固後底線月繳）</option>
+              <option value="p1_royal">方案一：皇家國際(雖未報價，系統已加入智慧櫃) — 保固後底線月繳</option>
+              <option value="p1_taiye">方案一：台業物業(雖未報價，系統已加入智慧櫃) — 保固後底線月繳</option>
+              <option value="p1_zhongshi">方案一：中實物業(雖未報價，系統已加入智慧櫃) — 保固後底線月繳</option>
+              <option value="p2_royal">方案二：皇家國際(雖未報價，系統已加入智慧櫃) — 保固後底線月繳</option>
+              <option value="p2_taiye">方案二：台業物業(雖未報價，系統已加入智慧櫃) — 保固後底線月繳</option>
+              <option value="p2_zhongshi">方案二：中實物業(雖未報價，系統已加入智慧櫃) — 保固後底線月繳</option>
+              <option value="tokyu">東急警：匯升評估 — 保固後底線月繳</option>
             </select>
           </div>
         </div>
@@ -682,19 +703,19 @@
           <table class="w-full text-xs border-collapse">
             <thead>
               <tr class="border-b border-std surface-sub text-left">
-                <th class="py-2.5 px-2.5 font-semibold whitespace-nowrap">戶型坪數</th>
-                <th class="py-2.5 px-2 font-semibold text-right whitespace-nowrap">戶數</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">總坪數</th>
-                <th class="py-2.5 px-2 font-semibold text-right whitespace-nowrap">佔比</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">核定目標<br/>月繳</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">方案一皇家<br/>底線月繳</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">方案一台業<br/>底線月繳</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">方案一中實<br/>底線月繳</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">方案二皇家<br/>底線月繳</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">方案二台業<br/>底線月繳</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">方案二中實<br/>底線月繳</th>
-                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">東急警<br/>底線月繳</th>
-                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">對應樓層與戶別</th>
+                <th class="py-2.5 px-2.5 font-semibold whitespace-nowrap align-top">戶型坪數</th>
+                <th class="py-2.5 px-2 font-semibold text-right whitespace-nowrap align-top">戶數</th>
+                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap align-top">總坪數</th>
+                <th class="py-2.5 px-2 font-semibold text-right whitespace-nowrap align-top">佔比</th>
+                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap align-top">核定目標<br/>月繳</th>
+                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap align-top">方案一皇家<br/>底線月繳<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap align-top">方案一台業<br/>底線月繳<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap align-top">方案一中實<br/>底線月繳<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap align-top">方案二皇家<br/>底線月繳<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap align-top">方案二台業<br/>底線月繳<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap align-top">方案二中實<br/>底線月繳<br/><span class="text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span></th>
+                <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap align-top">東急警<br/>底線月繳</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap align-top">對應樓層與戶別</th>
               </tr>
             </thead>
             <tbody id="unit-types-tbody" class="divide-y divide-sub"></tbody>
@@ -1146,11 +1167,11 @@
       if (period === 'post') {
         btnPost.className = 'px-3 py-1 rounded-md text-xs font-medium btn-primary cursor-pointer';
         btnY1.className = 'px-3 py-1 rounded-md text-xs font-medium txt-muted hover:opacity-80 cursor-pointer';
-        document.getElementById('chart-title').textContent = '三方案保固後每坪管理費底線比較（扣除車位收入後，元／坪／月）';
+        document.getElementById('chart-title').textContent = '三方案保固後每坪管理費底線比較';
       } else {
         btnY1.className = 'px-3 py-1 rounded-md text-xs font-medium btn-primary cursor-pointer';
         btnPost.className = 'px-3 py-1 rounded-md text-xs font-medium txt-muted hover:opacity-80 cursor-pointer';
-        document.getElementById('chart-title').textContent = '三方案第一年代管期每坪管理費底線比較（扣除車位收入後，元／坪／月）';
+        document.getElementById('chart-title').textContent = '三方案第一年代管期每坪管理費底線比較';
       }
       renderAll();
     }
@@ -1187,12 +1208,16 @@
         const balText = isSurplus ? `結餘 +${fmtInt(balRound)}` : `不足 -${fmtInt(Math.abs(balRound))}`;
         const balColor = isSurplus ? 'txt-success' : 'txt-error';
 
+        const lockerTag = p.estSources.smartLocker
+          ? `<span class="ml-1 font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span>`
+          : '';
+
         return `
           <div class="space-y-1">
             <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-              <div class="flex items-center gap-2 min-w-0">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
                 <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${p.barColor};"></span>
-                <span class="font-semibold txt-main">${p.shortName}</span>
+                <span class="font-semibold txt-main">${p.shortName}${lockerTag}</span>
                 <span class="txt-muted">${p.staffingLabel}</span>
               </div>
               <div class="flex items-center gap-3 font-mono tabular-nums shrink-0">
@@ -1339,10 +1364,13 @@
         const diffTxt = diff >= 0
           ? `<span class="txt-success font-medium">多提撥 +${fmtInt(diff)} 元</span>`
           : `<span class="txt-error font-medium">差額 -${fmtInt(Math.abs(diff))} 元</span>`;
+        const lockerTag = p.estSources.smartLocker
+          ? `<span class="ml-1 text-xs font-normal txt-est">(雖未報價，系統已加入智慧櫃)</span>`
+          : '';
         return `
           <tr>
             <td class="py-2 pr-2 font-medium whitespace-nowrap">
-              <span class="inline-block w-2 h-2 rounded-full mr-1.5" style="background-color: ${p.barColor};"></span>${p.shortName}
+              <span class="inline-block w-2 h-2 rounded-full mr-1.5" style="background-color: ${p.barColor};"></span>${p.shortName}${lockerTag}
             </td>
             <td class="py-2 px-2 text-right font-mono tabular-nums">${fmtDec(p.postFloorRate, 1)} 元/坪</td>
             <td class="py-2 px-2 text-right font-mono tabular-nums">${fmtInt(planHouseFee)} 元</td>
@@ -1632,20 +1660,6 @@
           <td class="py-2.5 px-3 text-xs txt-muted font-normal">66 戶住宅月繳管理費加總（不含車位）</td>
         </tr>
       `;
-    }
-
-    function downloadStandaloneHTML() {
-      const clone = document.documentElement.cloneNode(true);
-      const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
-      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = '匯升宝蒔_管理費三方案互動試算表.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
     }
 
     function renderAll() {
