@@ -53,6 +53,9 @@
     .txt-error {
       color: var(--error, #dc2626);
     }
+    .txt-est {
+      color: var(--warning, #b45309);
+    }
     .btn-primary {
       background-color: var(--primary, #0f766e);
       color: var(--primary-foreground, #ffffff);
@@ -290,7 +293,7 @@
         <div class="px-3 py-2 rounded-lg surface-sub border">
           <div class="text-xs txt-muted">車位清潔費月收入</div>
           <div id="kpi-parking-income" class="text-sm sm:text-base font-bold font-mono tabular-nums mt-0.5">50,800 元</div>
-          <div id="kpi-parking-offset" class="text-xs txt-muted">平均每坪折抵 27.82 元</div>
+          <div id="kpi-parking-offset" class="text-xs txt-muted">汽 47 位 ＋ 機 66 位 ＋ 腳 17 位</div>
         </div>
         <div class="px-3 py-2 rounded-lg surface-sub border">
           <div class="text-xs txt-muted">全社區每月預估總收入</div>
@@ -424,19 +427,21 @@
 
       <!-- Important Notes about Scope Differences -->
       <div class="rounded-xl surface-card border p-4 space-y-2 text-xs leading-relaxed shadow-sm">
-        <div class="font-semibold txt-main">評估基準與待詢價項目提醒（依原試算表註解彙整）</div>
+        <div class="font-semibold txt-main">評估基準與無報價項目推估補齊說明</div>
         <ul class="list-disc pl-4 space-y-1 txt-muted">
           <li>
+            <span class="font-medium txt-main">無報價項目同基準推估：</span>
+            為使各方案站在相同營運基準比較，原試算表中未報價（暫列 0 或未編列）之項目皆自動以有報價之廠商數值推估補齊，並於「3. 收支明細試算表」數值旁標註來源：
+            <strong>垃圾清運（10,000）</strong>、<strong>水塔清洗與環境消毒（1,600）</strong>、<strong>事務與公共耗材（3,500）</strong>、<strong>智慧櫃租賃／維護（6,000）</strong>、<strong>保固後機電消防保養（6,000）</strong>於方案一／二標註<span class="txt-est font-medium">（以東急警預估）</span>；
+            <strong>地下室停車場清洗（2,000）</strong>於台業、中實、東急警標註<span class="txt-est font-medium">（以皇家預估）</span>；<strong>電梯保養（16,000）</strong>於台業、中實標註<span class="txt-est font-medium">（以皇家預估）</span>。
+          </li>
+          <li>
+            <span class="font-medium txt-main">人力配置與預備金說明：</span>
+            <strong>社區經理</strong>僅方案一配置（方案二與東急警不配置經理）；<strong>設備汰換預備金</strong>各家皆無報價，維持 0 元由管委會自訂。
+          </li>
+          <li>
             <span class="font-medium txt-main">12H 保全人數連動範圍：</span>
-            調整上方「12H 保全人數」時，會同步乘算<strong>方案一（皇家 84,000／台業 83,600／中實 87,750 未稅）</strong>與<strong>東急警（82,500 未稅，含稅 86,625）</strong>之 12H 保全費；<strong>方案二</strong>維持原設定之 24H 全日保全（相當於 2 班 12H）作為固定對照基準。
-          </li>
-          <li>
-            <span class="font-medium txt-main">方案一、二暫列 0 元項目：</span>
-            方案一、二目前僅計入「地下室清洗 2,000 元/月」與保固後「電梯半責保養 16,000 元/月（2 部 × 8,000）」；至於<strong>垃圾清運、水塔清洗與環境消毒、事務與公共消耗器材、智慧櫃、保固後機電消防保養、設備汰換預備金</strong>皆暫列 0 元（待另行詢價）。
-          </li>
-          <li>
-            <span class="font-medium txt-main">東急警（匯升評估）已含項目：</span>
-            報價內已編列垃圾清運 10,000 元、水塔清洗＋消毒 1,600 元、事務耗材＋消耗器材 3,500 元、智慧櫃 6,000 元，以及保固後電梯保養 13,000 元（2 台合計）＋機電保養 6,000 元；未另編列地下室停車場清洗費與設備汰換預備金。
+            調整上方「12H 保全人數」時，同步乘算<strong>方案一（皇家／台業／中實）</strong>與<strong>東急警</strong>之 12H 保全費；<strong>方案二</strong>維持 24H 全日保全作為對照基準。
           </li>
         </ul>
       </div>
@@ -596,7 +601,7 @@
       <div class="rounded-xl surface-card border overflow-hidden shadow-sm">
         <div class="px-4 py-3 border-b border-sub flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-semibold">二、三方案每月支出明細與管理費分攤試算表（含東急警）</h2>
-          <span class="text-xs txt-muted">標註「暫列 0」者為原表黃底待另行詢價項目</span>
+          <span class="text-xs txt-est font-medium">標註「（以〇〇預估）」者為原無報價、依有報價廠商推估補齊項目</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs sm:text-sm border-collapse">
@@ -760,7 +765,15 @@
       { area: 38.16, count: 1,  desc: '11F A5 戶' }
     ];
 
-    // 7 Vendor Plans Base Data (with explicit fallback colors so bars always render vividly)
+    // 7 Vendor Plans Base Data (missing quotes estimated from peer vendor that provided a quote)
+    const ROYAL_BASEMENT_WASH = Math.round(3333 / 5 * BASEMENT_FLOORS); // 2,000 (皇家報價換算)
+    const ROYAL_ELEVATOR = ELEVATOR_COUNT * ELEVATOR_UNIT_COST;         // 16,000 (皇家報價)
+    const TOKYU_GARBAGE = 10000;                                        // 10,000 (東急警報價)
+    const TOKYU_WATER_DISINFECT = 1600;                                 // 1,600 (東急警報價)
+    const TOKYU_CONSUMABLES = 3500;                                     // 3,500 (東急警報價)
+    const TOKYU_SMART_LOCKER = 6000;                                    // 6,000 (東急警報價)
+    const TOKYU_MEP = 6000;                                             // 6,000 (東急警報價)
+
     const BASE_PLANS = [
       {
         id: 'p1_royal',
@@ -771,15 +784,21 @@
         manager: 75000,
         guardBase: 84000,
         cleaner: 23500,
-        basementWash: Math.round(3333 / 5 * BASEMENT_FLOORS),
-        garbage: 0,
-        waterDisinfect: 0,
-        consumables: 0,
-        smartLocker: 0,
+        basementWash: ROYAL_BASEMENT_WASH,
+        garbage: TOKYU_GARBAGE,
+        waterDisinfect: TOKYU_WATER_DISINFECT,
+        consumables: TOKYU_CONSUMABLES,
+        smartLocker: TOKYU_SMART_LOCKER,
         reserveFund: 0,
-        elevatorMaint: ELEVATOR_COUNT * ELEVATOR_UNIT_COST,
-        mepMaint: 0,
-        pendingZeroOps: true,
+        elevatorMaint: ROYAL_ELEVATOR,
+        mepMaint: TOKYU_MEP,
+        estSources: {
+          garbage: '東急警',
+          waterDisinfect: '東急警',
+          consumables: '東急警',
+          smartLocker: '東急警',
+          mepMaint: '東急警'
+        },
         barColor: '#2563eb'
       },
       {
@@ -791,15 +810,23 @@
         manager: 78000,
         guardBase: 83600,
         cleaner: 22000,
-        basementWash: Math.round(3333 / 5 * BASEMENT_FLOORS),
-        garbage: 0,
-        waterDisinfect: 0,
-        consumables: 0,
-        smartLocker: 0,
+        basementWash: ROYAL_BASEMENT_WASH,
+        garbage: TOKYU_GARBAGE,
+        waterDisinfect: TOKYU_WATER_DISINFECT,
+        consumables: TOKYU_CONSUMABLES,
+        smartLocker: TOKYU_SMART_LOCKER,
         reserveFund: 0,
-        elevatorMaint: ELEVATOR_COUNT * ELEVATOR_UNIT_COST,
-        mepMaint: 0,
-        pendingZeroOps: true,
+        elevatorMaint: ROYAL_ELEVATOR,
+        mepMaint: TOKYU_MEP,
+        estSources: {
+          basementWash: '皇家',
+          garbage: '東急警',
+          waterDisinfect: '東急警',
+          consumables: '東急警',
+          smartLocker: '東急警',
+          elevatorMaint: '皇家',
+          mepMaint: '東急警'
+        },
         barColor: '#3b82f6'
       },
       {
@@ -811,15 +838,23 @@
         manager: 75000,
         guardBase: 87750,
         cleaner: 22500,
-        basementWash: Math.round(3333 / 5 * BASEMENT_FLOORS),
-        garbage: 0,
-        waterDisinfect: 0,
-        consumables: 0,
-        smartLocker: 0,
+        basementWash: ROYAL_BASEMENT_WASH,
+        garbage: TOKYU_GARBAGE,
+        waterDisinfect: TOKYU_WATER_DISINFECT,
+        consumables: TOKYU_CONSUMABLES,
+        smartLocker: TOKYU_SMART_LOCKER,
         reserveFund: 0,
-        elevatorMaint: ELEVATOR_COUNT * ELEVATOR_UNIT_COST,
-        mepMaint: 0,
-        pendingZeroOps: true,
+        elevatorMaint: ROYAL_ELEVATOR,
+        mepMaint: TOKYU_MEP,
+        estSources: {
+          basementWash: '皇家',
+          garbage: '東急警',
+          waterDisinfect: '東急警',
+          consumables: '東急警',
+          smartLocker: '東急警',
+          elevatorMaint: '皇家',
+          mepMaint: '東急警'
+        },
         barColor: '#0284c7'
       },
       {
@@ -831,15 +866,21 @@
         manager: 0,
         guardBase: 168000,
         cleaner: 23500,
-        basementWash: Math.round(3333 / 5 * BASEMENT_FLOORS),
-        garbage: 0,
-        waterDisinfect: 0,
-        consumables: 0,
-        smartLocker: 0,
+        basementWash: ROYAL_BASEMENT_WASH,
+        garbage: TOKYU_GARBAGE,
+        waterDisinfect: TOKYU_WATER_DISINFECT,
+        consumables: TOKYU_CONSUMABLES,
+        smartLocker: TOKYU_SMART_LOCKER,
         reserveFund: 0,
-        elevatorMaint: ELEVATOR_COUNT * ELEVATOR_UNIT_COST,
-        mepMaint: 0,
-        pendingZeroOps: true,
+        elevatorMaint: ROYAL_ELEVATOR,
+        mepMaint: TOKYU_MEP,
+        estSources: {
+          garbage: '東急警',
+          waterDisinfect: '東急警',
+          consumables: '東急警',
+          smartLocker: '東急警',
+          mepMaint: '東急警'
+        },
         barColor: '#d97706'
       },
       {
@@ -851,15 +892,23 @@
         manager: 0,
         guardBase: 167200,
         cleaner: 22000,
-        basementWash: Math.round(3333 / 5 * BASEMENT_FLOORS),
-        garbage: 0,
-        waterDisinfect: 0,
-        consumables: 0,
-        smartLocker: 0,
+        basementWash: ROYAL_BASEMENT_WASH,
+        garbage: TOKYU_GARBAGE,
+        waterDisinfect: TOKYU_WATER_DISINFECT,
+        consumables: TOKYU_CONSUMABLES,
+        smartLocker: TOKYU_SMART_LOCKER,
         reserveFund: 0,
-        elevatorMaint: ELEVATOR_COUNT * ELEVATOR_UNIT_COST,
-        mepMaint: 0,
-        pendingZeroOps: true,
+        elevatorMaint: ROYAL_ELEVATOR,
+        mepMaint: TOKYU_MEP,
+        estSources: {
+          basementWash: '皇家',
+          garbage: '東急警',
+          waterDisinfect: '東急警',
+          consumables: '東急警',
+          smartLocker: '東急警',
+          elevatorMaint: '皇家',
+          mepMaint: '東急警'
+        },
         barColor: '#f59e0b'
       },
       {
@@ -871,15 +920,23 @@
         manager: 0,
         guardBase: 175500,
         cleaner: 22500,
-        basementWash: Math.round(3333 / 5 * BASEMENT_FLOORS),
-        garbage: 0,
-        waterDisinfect: 0,
-        consumables: 0,
-        smartLocker: 0,
+        basementWash: ROYAL_BASEMENT_WASH,
+        garbage: TOKYU_GARBAGE,
+        waterDisinfect: TOKYU_WATER_DISINFECT,
+        consumables: TOKYU_CONSUMABLES,
+        smartLocker: TOKYU_SMART_LOCKER,
         reserveFund: 0,
-        elevatorMaint: ELEVATOR_COUNT * ELEVATOR_UNIT_COST,
-        mepMaint: 0,
-        pendingZeroOps: true,
+        elevatorMaint: ROYAL_ELEVATOR,
+        mepMaint: TOKYU_MEP,
+        estSources: {
+          basementWash: '皇家',
+          garbage: '東急警',
+          waterDisinfect: '東急警',
+          consumables: '東急警',
+          smartLocker: '東急警',
+          elevatorMaint: '皇家',
+          mepMaint: '東急警'
+        },
         barColor: '#ea580c'
       },
       {
@@ -891,15 +948,17 @@
         manager: 0,
         guardBase: 82500,
         cleaner: 30476,
-        basementWash: 0,
-        garbage: 10000,
-        waterDisinfect: 1600,
-        consumables: 3500,
-        smartLocker: 6000,
+        basementWash: ROYAL_BASEMENT_WASH,
+        garbage: TOKYU_GARBAGE,
+        waterDisinfect: TOKYU_WATER_DISINFECT,
+        consumables: TOKYU_CONSUMABLES,
+        smartLocker: TOKYU_SMART_LOCKER,
         reserveFund: 0,
         elevatorMaint: 13000,
-        mepMaint: 6000,
-        pendingZeroOps: false,
+        mepMaint: TOKYU_MEP,
+        estSources: {
+          basementWash: '皇家'
+        },
         barColor: '#0d9488'
       }
     ];
@@ -1101,7 +1160,7 @@
       document.getElementById('kpi-mgmt-sub').textContent = `${fmtDec(state.targetRate, state.targetRate % 1 === 0 ? 0 : 1)} 元/坪 × 1,826.08 坪`;
 
       document.getElementById('kpi-parking-income').textContent = fmtInt(model.parkingTotal) + ' 元';
-      document.getElementById('kpi-parking-offset').textContent = `平均每坪折抵 ${fmtDec(model.parkingOffsetPerPing, 2)} 元`;
+      document.getElementById('kpi-parking-offset').textContent = `汽 ${CAR_SLOTS} 位 ＋ 機 ${SCOOTER_SLOTS} 位 ＋ 腳 ${BIKE_SLOTS} 位`;
 
       document.getElementById('kpi-total-income').textContent = fmtInt(model.totalMonthlyIncome) + ' 元';
 
@@ -1161,7 +1220,6 @@
       const legendLine = `
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-sub text-xs txt-muted">
           <span>紅色虛線位置：假設核定單價 <strong class="font-mono txt-main">${state.targetRate}</strong> 元／坪／月</span>
-          <span>車位收入每月折抵：<strong class="font-mono txt-main">${fmtInt(model.parkingTotal)}</strong> 元（約 ${fmtDec(model.parkingOffsetPerPing, 2)} 元／坪）</span>
         </div>
       `;
       document.getElementById('chart-container').innerHTML = chartHtml + legendLine;
@@ -1319,17 +1377,22 @@
           <td class="py-2.5 px-4">車位清潔費收入合計</td>
           <td class="py-2.5 px-4 text-right font-mono tabular-nums">${fmtInt(model.parkingTotal)}</td>
           <td class="py-2.5 px-4 text-xs txt-muted font-normal">汽車＋機車＋腳踏車</td>
-          <td class="py-2.5 px-4 text-xs txt-muted font-normal">每月固定折抵全社區整體支出（平均每坪折抵 ${fmtDec(model.parkingOffsetPerPing, 2)} 元）</td>
+          <td class="py-2.5 px-4 text-xs txt-muted font-normal">納入社區每月固定收入，共同支應社區整體支出</td>
         </tr>
       `;
 
-      const zeroTag = `<span class="ml-1 px-1 py-0.5 rounded text-xs border border-sub txt-muted">暫列0</span>`;
+      const fmtWithEst = (amount, estVendor) => {
+        const numStr = fmtInt(amount);
+        if (!estVendor) return numStr;
+        return `${numStr}<span class="ml-1 font-sans text-xs txt-est">（以${estVendor}預估）</span>`;
+      };
+      const customTag = `<span class="ml-1 font-sans text-xs txt-muted">（管委會自訂）</span>`;
 
       const lineItems = [
         {
           title: '社區經理（1 名）',
           val: (p) => fmtInt(p.manager),
-          note: '方案一保留 1 名；方案二與東急警皆未編列'
+          note: '方案一保留 1 名；方案二與東急警皆不配置經理'
         },
         {
           title: `保全人員（方案一/東急警 12H×${state.guard12hCount}；方案二 24H）`,
@@ -1360,55 +1423,55 @@
         },
         {
           title: '地下室停車場清洗（地下 3 層）',
-          val: (p) => fmtInt(p.basementWash),
-          note: '方案一/二依皇家表 5 層 3,333 元按 3 層比例換算；東急警未編列'
+          val: (p) => fmtWithEst(p.basementWash, p.estSources.basementWash),
+          note: '皇家表 5 層 3,333 元按 3 層比例換算為 2,000 元；無報價廠商以皇家推估'
         },
         {
           title: '垃圾清運費',
-          val: (p) => p.garbage === 0 && p.pendingZeroOps ? `0 ${zeroTag}` : fmtInt(p.garbage),
-          note: '方案一/二暫列 0 元（參考 7.5 元/公斤）；東急警編列 10,000 元'
+          val: (p) => fmtWithEst(p.garbage, p.estSources.garbage),
+          note: '東急警報價 10,000 元；方案一／二無報價以東急警推估'
         },
         {
           title: '水塔清洗／環境消毒／園藝公區',
-          val: (p) => p.waterDisinfect === 0 && p.pendingZeroOps ? `0 ${zeroTag}` : fmtInt(p.waterDisinfect),
-          note: '方案一/二暫列 0 元；東急警編列水塔 600＋消毒 1,000 元'
+          val: (p) => fmtWithEst(p.waterDisinfect, p.estSources.waterDisinfect),
+          note: '東急警報價水塔 600＋消毒 1,000＝1,600 元；方案一／二無報價以東急警推估'
         },
         {
           title: '事務耗材／公共消耗器材／保險',
-          val: (p) => p.consumables === 0 && p.pendingZeroOps ? `0 ${zeroTag}` : fmtInt(p.consumables),
-          note: '方案一/二暫列 0 元；東急警編列事務耗材 500＋消耗器材 3,000 元'
+          val: (p) => fmtWithEst(p.consumables, p.estSources.consumables),
+          note: '東急警報價事務耗材 500＋消耗器材 3,000＝3,500 元；方案一／二無報價以東急警推估'
         },
         {
           title: '智慧櫃租賃／維護費',
-          val: (p) => fmtInt(p.smartLocker),
-          note: '方案一/二未配置（可選配）；東急警編列 6,000 元'
+          val: (p) => fmtWithEst(p.smartLocker, p.estSources.smartLocker),
+          note: '東急警報價 6,000 元；方案一／二無報價以東急警推估'
         },
         {
           title: '設備汰換預備金（管委會自訂）',
-          val: () => `0 ${zeroTag}`,
-          note: '由管委會決定每月提撥金額（原表暫列 0 元）'
+          val: () => `0${customTag}`,
+          note: '各家皆無報價，由管委會成立後決定每月提撥金額（暫列 0 元）'
         },
         {
           title: '代管期預估每月總支出（第一年）',
           subtotal: true,
           val: (p) => fmtInt(p.year1Total),
-          note: '人力含稅 ＋ 第一年各項維運支出'
+          note: '人力含稅 ＋ 第一年各項維運支出（含同基準推估項目）'
         },
         {
           title: '電梯保養費（2 部，保固期後）',
-          val: (p) => fmtInt(p.elevatorMaint),
-          note: '方案一/二按 2 部 × 8,000 元計算；東急警編列 2 台合計 13,000 元'
+          val: (p) => fmtWithEst(p.elevatorMaint, p.estSources.elevatorMaint),
+          note: '皇家報價 2 部 × 8,000＝16,000 元（台業／中實以皇家推估）；東急警報價 13,000 元'
         },
         {
           title: '機電／消防／空調／弱電保養（保固期後）',
-          val: (p) => p.mepMaint === 0 && p.pendingZeroOps ? `0 ${zeroTag}` : fmtInt(p.mepMaint),
-          note: '方案一/二暫列 0 元；東急警編列機電保養 6,000 元'
+          val: (p) => fmtWithEst(p.mepMaint, p.estSources.mepMaint),
+          note: '東急警報價機電保養 6,000 元；方案一／二無報價以東急警推估'
         },
         {
           title: '保固後預估每月總支出（常態維運）',
           subtotal: true,
           val: (p) => fmtInt(p.postTotal),
-          note: '代管期總支出 ＋ 電梯與機電保養'
+          note: '代管期總支出 ＋ 電梯與機電保養（含同基準推估項目）'
         },
         {
           title: '【代管期】扣除車位收入後須分攤淨額',
